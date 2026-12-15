@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secret Santa Generator</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Blagdansko izvlačenje</div>
+      <h1>Secret Santa</h1>
+      <p>Dodaj sudionike i nasumično podijeli parove — svatko može pogledati samo svoj par.</p>
+    </header>
+
+    <section class="card">
+      <form class="input-row" id="addForm">
+        <input
+          type="text"
+          id="nameInput"
+          placeholder="Upiši ime sudionika (npr. Marko)..."
+          autocomplete="off"
+          maxlength="40"
+        />
+        <button type="submit" class="btn-add">Dodaj</button>
+      </form>
+
+      <div class="meta-row">
+        <span id="countLabel">Broj sudionika: 0 (potrebno najmanje 3)</span>
+        <button type="button" class="btn-danger-ghost" id="clearAllBtn">Očisti sve</button>
+      </div>
+
+      <div class="participants-list" id="participantsList"></div>
+      <div class="error" id="errorBox"></div>
+
+      <button type="button" class="btn-primary" id="generateBtn" disabled>
+        Izvuci Secret Santa parove
+      </button>
+    </section>
+
+    <section class="card" id="resultsCard" style="display: none;">
+      <div class="results-header">
+        <h2>Rezultati izvlačenja</h2>
+        <div class="results-actions">
+          <button type="button" class="btn-secondary" id="hideAllBtn">Sakrij sve</button>
+          <button type="button" class="btn-secondary" id="reshuffleBtn">Izvuci ponovno</button>
+        </div>
+      </div>
+      <div class="assignment-grid" id="assignmentGrid"></div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "secret_santa_state_v1";
+
+    let state = {
+      participants: [],
+      assignments: {}, // { giver: receiver }
+      revealed: {}     // { giver: boolean }
+    };
+
+    const addForm = document.getElementById("addForm");
+    const nameInput = document.getElementById("nameInput");
+    const participantsList = document.getElementById("participantsList");
+    const countLabel = document.getElementById("countLabel");
+    const generateBtn = document.getElementById("generateBtn");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+    const errorBox = document.getElementById("errorBox");
+    const resultsCard = document.getElementById("resultsCard");
+    const assignmentGrid = document.getElementById("assignmentGrid");
+    const hideAllBtn = document.getElementById("hideAllBtn");
+    const reshuffleBtn = document.getElementById("reshuffleBtn");
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.participants)) {
+          state.participants = parsed.participants;
+          state.assignments = parsed.assignments || {};
+          state.revealed = parsed.revealed || {};
+        }
+      } catch (_) {}
+    }
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = msg ? "block" : "none";
+    }
+
+    // Fisher-Yates shuffle + derangement (nitko ne izvlači samog sebe)
+    function generateDerangement(names) {
+      const n = names.length;
+      if (n < 2) return null;
+
+      for (let attempt = 0; attempt < 200; attempt++) {
+        const pool = [...names];
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+
+        const hasSelf = names.some((person, idx) => person === pool[idx]);
+        if (!hasSelf) {
+          const map = {};
+          names.forEach((giver, idx) => {
+            map[giver] = pool[idx];
+          });
+          return map;
+        }
+      }
+      return null;
+    }
+
+    function renderParticipants() {
+      participantsList.innerHTML = "";
+
+      if (state.participants.length === 0) {
+        participantsList.innerHTML = `<span style="color: var(--muted); font-size: 0.9rem;">Još nema dodanih sudionika.</span>`;
+      } else {
+        state.participants.forEach((name, index) => {
+          const chip = document.createElement("div");
+          chip.className = "chip";
+
+          const span = document.createElement("span");
+          span.textContent = name;
+
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.title = `Ukloni ${name}`;
+          removeBtn.textContent = "×";
+          removeBtn.addEventListener("click", () => removeParticipant(index));
+
+          chip.appendChild(span);
+          chip.appendChild(removeBtn);
+          participantsList.appendChild(chip);
+        });
+      }
+
+      const count = state.participants.length;
+      countLabel.textContent = `Broj sudionika: ${count} (potrebno najmanje 3)`;
+      generateBtn.disabled = count < 3;
+    }
+
+    function renderAssignments() {
+      const hasAssignments =
+        state.participants.length >= 3 &&
+        state.participants.every((p) => Boolean(state.assignments[p]));
+
+      if (!hasAssignments) {
+        resultsCard.style.display = "none";
+        return;
+      }
+
+      resultsCard.style.display = "block";
+      assignmentGrid.innerHTML = "";
+
+      state.participants.forEach((giver) => {
+        const receiver = state.assignments[giver];
+        const isRevealed = Boolean(state.revealed[giver]);
+
+        const item = document.createElement("div");
+        item.className = "assignment-item";
+
+        const giverEl = document.createElement("div");
+        giverEl.className = "giver";
+        giverEl.textContent = giver;
+
+        const box = document.createElement("div");
+        box.className = "receiver-box";
+
+        const receiverEl = document.createElement("div");
+        receiverEl.className = "receiver-name";
+
+        if (isRevealed) {
+          receiverEl.textContent = `→ ${receiver}`;
+        } else {
+          receiverEl.innerHTML = `<span class="hidden-pill">Skriveno</span>`;
+        }
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "btn-reveal";
+        toggleBtn.textContent = isRevealed ? "Sakrij" : "Prikaži";
+        toggleBtn.addEventListener("click", () => {
+          state.revealed[giver] = !state.revealed[giver];
+          saveState();
+          renderAssignments();
+        });
+
+        box.appendChild(receiverEl);
+        box.appendChild(toggleBtn);
+
+        item.appendChild(giverEl);
+        item.appendChild(box);
+        assignmentGrid.appendChild(item);
+      });
+    }
+
+    function addParticipant(rawName) {
+      const name = rawName.trim().replace(/\s+/g, " ");
+      if (!name) return;
+
+      const duplicate = state.participants.some(
+        (p) => p.toLowerCase() === name.toLowerCase()
+      );
+      if (duplicate) {
+        showError(`"${name}" je već na popisu sudionika.`);
+        return;
+      }
+
+      showError("");
+      state.participants.push(name);
+      state.assignments = {};
+      state.revealed = {};
+      saveState();
+      renderParticipants();
+      renderAssignments();
+    }
+
+    function removeParticipant(index) {
+      state.participants.splice(index, 1);
+      state.assignments = {};
+      state.revealed = {};
+      showError("");
+      saveState();
+      renderParticipants();
+      renderAssignments();
+    }
+
+    function runDraw() {
+      if (state.participants.length < 3) {
+        showError("Dodaj najmanje 3 sudionika za Secret Santa izvlačenje.");
+        return;
+      }
+
+      const map = generateDerangement(state.participants);
+      if (!map) {
+        showError("Nije uspjelo nasumično raspoređivanje. Pokušaj ponovno.");
+        return;
+      }
+
+      showError("");
+      state.assignments = map;
+      state.revealed = {};
+      saveState();
+      renderAssignments();
+    }
+
+    addForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      addParticipant(nameInput.value);
+      nameInput.value = "";
+      nameInput.focus();
+    });
+
+    generateBtn.addEventListener("click", runDraw);
+    reshuffleBtn.addEventListener("click", runDraw);
+
+    hideAllBtn.addEventListener("click", () => {
+      state.revealed = {};
+      saveState();
+      renderAssignments();
+    });
+
+    clearAllBtn.addEventListener("click", () => {
+      state = { participants: [], assignments: {}, revealed: {} };
+      showError("");
+      saveState();
+      renderParticipants();
+      renderAssignments();
+    });
+
+    loadState();
+    renderParticipants();
+    renderAssignments();
+  </script>
+</body>
+</html>
