@@ -1,0 +1,34 @@
+body{
+    background-color: antiquewhite;
+}
+
+.sredina{
+    text-align: center;
+    color:lightskyblue;
+}
+
+div#sadrzaj{
+    font-family: sans-serif;
+}
+
+#sadrzaj > p > b{
+    font-size: 2rem;
+}
+
+#boja{
+    color: red;
+}
+
+/* Zadatak. 4. najveći neka bude crvena boja.*/
+
+
+code{
+    font-weight: bold;
+    font-size: 1.7rem;
+}
+
+/*Neka bude zelene boje*/
+
+pre{
+    color: green;
+}

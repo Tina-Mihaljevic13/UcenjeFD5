@@ -1,0 +1,104 @@
+ body {
+     color: #1e293b;
+     visibility: visible;
+     font-family: "Segoe UI", Arial, sans-serif;
+     font-size: 17px;
+     font-style: normal;
+     font-weight: 500;
+     font-variant: normal;
+     font-kerning: normal;
+     font-optical-sizing: auto;
+     font-stretch: normal;
+     font-synthesis: weight style;
+     font-synthesis-small-caps: auto;
+     font-synthesis-style: auto;
+     font-synthesis-weight: auto;
+     font-variant-caps: normal;
+     font-variant-emoji: normal;
+     font-variant-ligatures: normal;
+     font-variant-numeric: normal;
+     font-variant-position: normal;
+     text-align: left;
+     text-align-last: auto;
+     text-decoration: none;
+     text-decoration-color: currentColor;
+     text-decoration-line: none;
+     text-decoration-skip-ink: auto;
+     text-decoration-style: solid;
+     text-decoration-thickness: auto;
+     text-emphasis: none;
+     text-emphasis-color: currentColor;
+     text-emphasis-position: over right;
+     text-emphasis-style: none;
+     text-indent: 0px;
+     text-justify: auto;
+     text-orientation: mixed;
+     text-overflow: clip;
+     text-rendering: auto;
+     text-shadow: none;
+     text-transform: none;
+     text-underline-offset: auto;
+     text-underline-position: auto;
+     letter-spacing: normal;
+     word-spacing: normal;
+     line-height: 1.5;
+     white-space: normal;
+     white-space-collapse: collapse;
+     word-break: normal;
+     hanging-punctuation: first last;
+     hyphenate-character: auto;
+     hyphenate-limit-chars: auto;
+     hyphens: manual;
+     initial-letter: normal;
+     line-break: auto;
+     text-autospace: normal;
+     text-wrap: wrap;
+     text-wrap-mode: wrap;
+     text-wrap-style: auto;
+     unicode-bidi: normal;
+     writing-mode: horizontal-tb;
+     max-width: 820px;
+     margin: 24px auto;
+     padding: 0 16px;
+ }
+
+ h1 {
+     color: #0f172a;
+     font-weight: 700;
+     text-align: center;
+     letter-spacing: 0.5px;
+ }
+
+ h2 {
+     color: purple;
+     text-decoration-line: underline;
+     text-underline-offset: 4px;
+ }
+
+ h3 {
+     text-transform: uppercase;
+     letter-spacing: 1px;
+ }
+
+ p {
+     text-indent: 12px;
+     line-height: 1.6;
+ }
+
+ mark {
+     color: #111827;
+     text-decoration: underline;
+ }
+
+ pre,
+ code,
+ kbd,
+ samp,
+ var {
+     font-family: Consolas, "Courier New", monospace;
+ }
+
+ .osijek-sekcija {
+     text-align: left;
+     word-spacing: 2px;
+ }

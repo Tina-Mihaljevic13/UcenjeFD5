@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hr" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osijek – grad na Dravi</title>
+    <link rel="stylesheet" href="stil.css">
+</head>
+
+<body>
+    <hgroup id="vrh">
+        <h1>Osijek</h1>
+        <h2>Središte Slavonije i Baranje na rijeci Dravi</h2>
+    </hgroup>
+
+    <hr>
+
+    <h3>Osnovni podaci o gradu</h3>
+    <h4>Tvrđa i barokna jezgra</h4>
+    <h5>Parkovi i šetnice uz Dravu</h5>
+    <h6>Kultura i tramvajska tradicija</h6>
+
+    <p id="o-gradu">
+        Osijek je najveći grad istočne Hrvatske, poznat po <span class="osijek-sekcija"><mark>zelenim
+                parkovima</mark></span>,
+        <br>
+        povijesnoj jezgri i povratak na <a href="#vrh">početak stranice</a>.
+    </p>
+
+    <div class="osijek-sekcija" id="znamenitosti">
+        <p>
+            Značajke grada: <strong>Tvrđa</strong>, <em>Konkatedrala sv. Petra i Pavla</em>, <b>drveni pješački
+                most</b>, <i>promenada uz Dravu</i>,
+            <u>gradski tramvaj</u>, <s>stare gradske zidine koje više ne stoje u cijelosti</s> i <small>mirne gradske
+                ulice</small>.
+        </p>
+        <p>
+            Podaci i mjere: nadmorska visina je oko <data value="90">90 m</data>, a formula za površinu parka je
+            <var>P</var> = <var>a</var> · <var>b</var><sup>2</sup> uz udio vode H<sub>2</sub>O u rijeci Dravi.
+        </p>
+    </div>
+
+    <hr>
+
+    <p>
+        Pojmovi vezani uz Osijek: <dfn>Tvrđa</dfn> je barokna vojna i gradska jezgra Osijeka,
+        <abbr title="Osječko-baranjska županija">OBŽ</abbr> je županija kojoj Osijek pripada, a zapis je ažuriran
+        <time datetime="2026-12-17">17. prosinca 2026.</time>.
+    </p>
+
+    <p>
+        Dodatni primjeri znakova: posjetitelj <bdi>Zoran</bdi> koristi prečac <kbd>Ctrl</kbd> + <kbd>F</kbd> za
+        pretragu,
+        obrnuti natpis je <bdo dir="rtl">Osijek</bdo>, fonetska oznaka je <ruby>Drava<rp>(</rp>
+            <rt>rijeka</rt>
+            <rp>)</rp>
+        </ruby>,
+        a duga riječ s mogućim prijelomom glasi: osječko<wbr>baranjsko<wbr>područje.
+    </p>
+
+    <pre><code>const grad = {
+  naziv: "Osijek",
+  rijeka: "Drava",
+  regija: "Slavonija"
+};</code></pre>
+    <p>Ispis u konzoli: <samp>Grad: Osijek (Drava)</samp></p>
+
+    <script>
+        const gradOsijek = "Osijek – Grad na Dravi";
+        console.log(gradOsijek);
+    </script>
+</body>
+
+</html>
