@@ -1,0 +1,89 @@
+body {
+    background-color: antiquewhite;
+}
+
+.desno {
+    float: left;
+}
+
+.clear {
+    clear: both;
+}
+
+#izbornik {
+    display: flex;
+    list-style-type: none;
+    gap: 50px;
+}
+
+#izbornik>li {
+    /* border: 1px dotted green; */
+    padding: 50px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    /* font-size: 2rem; */
+    /* background-color: palevioletred; */
+    /* margin: 2rem; */
+    color: blue;
+}
+
+#izbornik>li>a {
+    text-decoration: none;
+    color: black;
+    padding-bottom: 10px;
+}
+
+#izbornik>li>a:hover {
+    border-bottom: 4px solid orange;
+}
+
+/*AI css primjer za float*/
+
+.kartica {
+    max-width: 600px;
+    border: 1px solid #ccc;
+    padding: 16px;
+    font-family: sans-serif;
+    /* Sprječava da floatani element "iscuri" izvan roditeljskog okvira */
+    overflow: auto;
+}
+
+.slika-lijevo {
+    float: left;
+    width: 150px;
+    height: 100px;
+    background-color: #4a90e2;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+}
+
+.ocisti {
+    clear: both;
+}
+
+/*AI primjer za flex*/
+
+.flex-okvir {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: sans-serif;
+    background-color: #f9f9f9;
+}
+
+.flex-stavka {
+    flex: 1;
+    padding: 16px;
+    background-color: #2b7a78;
+    color: white;
+    border-radius: 6px;
+    text-align: center;
+}
