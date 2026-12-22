@@ -1,0 +1,84 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #102a21;
+    color: #f8f5ee;
+    line-height: 1.5;
+}
+
+.stranica {
+    min-height: 100vh;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 2fr 1fr;
+    grid-template-areas:
+        "zaglavlje zaglavlje"
+        "glavno    bocna"
+        "podnozje  podnozje";
+}
+
+.zaglavlje {
+    grid-area: zaglavlje;
+    background-color: #8f1d2c;
+    padding: 32px 24px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.glavno {
+    grid-area: glavno;
+    display: grid;
+    gap: 20px;
+    align-content: start;
+}
+
+.cestitka,
+.bocna,
+.kartica,
+.podnozje {
+    background-color: #183d30;
+    border: 1px solid rgba(248, 245, 238, 0.16);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.galerija {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.bocna {
+    grid-area: bocna;
+    align-self: start;
+}
+
+.bocna ul {
+    margin-top: 12px;
+    padding-left: 20px;
+}
+
+.podnozje {
+    grid-area: podnozje;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .stranica {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "zaglavlje"
+            "glavno"
+            "bocna"
+            "podnozje";
+    }
+}
